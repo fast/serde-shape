@@ -12,15 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use jiff02::SignedDuration;
-use jiff02::Span;
-use jiff02::Timestamp;
-use jiff02::Zoned;
-use jiff02::civil::Date;
-use jiff02::civil::DateTime;
-use jiff02::civil::ISOWeekDate;
-use jiff02::civil::Time;
-
 use crate::DeserializeShape;
 use crate::DeserializeShapeContext;
 use crate::SerializeShape;
@@ -45,13 +36,26 @@ macro_rules! string_shape {
     };
 }
 
+#[cfg(feature = "jiff02")]
 string_shape!(
-    Date,
-    DateTime,
-    ISOWeekDate,
-    SignedDuration,
-    Span,
-    Time,
-    Timestamp,
-    Zoned,
+    jiff02::civil::Date,
+    jiff02::civil::DateTime,
+    jiff02::civil::ISOWeekDate,
+    jiff02::civil::Time,
+    jiff02::SignedDuration,
+    jiff02::Span,
+    jiff02::Timestamp,
+    jiff02::Zoned,
+);
+
+#[cfg(feature = "jiff1")]
+string_shape!(
+    jiff1::civil::Date,
+    jiff1::civil::DateTime,
+    jiff1::civil::ISOWeekDate,
+    jiff1::civil::Time,
+    jiff1::SignedDuration,
+    jiff1::Span,
+    jiff1::Timestamp,
+    jiff1::ZonedDateTime,
 );

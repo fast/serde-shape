@@ -646,23 +646,21 @@ fn maps_network_shapes_without_std() {
     );
 }
 
+#[cfg(any(feature = "jiff02", feature = "jiff1"))]
+fn assert_string_shapes<T: DeserializeShape + SerializeShape>() {
+    assert_eq!(
+        DeserializeShapeGraph::for_type::<T>().root(),
+        &ShapeRef::String
+    );
+    assert_eq!(
+        SerializeShapeGraph::for_type::<T>().root(),
+        &ShapeRef::String
+    );
+}
+
 #[cfg(feature = "jiff02")]
 #[test]
-fn maps_jiff_serde_types_to_strings() {
-    fn assert_string_shapes<T>()
-    where
-        T: DeserializeShape + SerializeShape,
-    {
-        assert_eq!(
-            DeserializeShapeGraph::for_type::<T>().root(),
-            &ShapeRef::String
-        );
-        assert_eq!(
-            SerializeShapeGraph::for_type::<T>().root(),
-            &ShapeRef::String
-        );
-    }
-
+fn maps_jiff02_serde_types_to_strings() {
     assert_string_shapes::<jiff02::civil::Date>();
     assert_string_shapes::<jiff02::civil::DateTime>();
     assert_string_shapes::<jiff02::civil::ISOWeekDate>();
@@ -671,4 +669,17 @@ fn maps_jiff_serde_types_to_strings() {
     assert_string_shapes::<jiff02::Span>();
     assert_string_shapes::<jiff02::Timestamp>();
     assert_string_shapes::<jiff02::Zoned>();
+}
+
+#[cfg(feature = "jiff1")]
+#[test]
+fn maps_jiff1_serde_types_to_strings() {
+    assert_string_shapes::<jiff1::civil::Date>();
+    assert_string_shapes::<jiff1::civil::DateTime>();
+    assert_string_shapes::<jiff1::civil::ISOWeekDate>();
+    assert_string_shapes::<jiff1::civil::Time>();
+    assert_string_shapes::<jiff1::SignedDuration>();
+    assert_string_shapes::<jiff1::Span>();
+    assert_string_shapes::<jiff1::Timestamp>();
+    assert_string_shapes::<jiff1::ZonedDateTime>();
 }

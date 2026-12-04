@@ -36,10 +36,12 @@ rustdoc-args = ["--cfg", "docsrs"]
 default = []
 derive = ["dep:serde-shape-derive"]
 jiff02 = ["dep:jiff02"]
+jiff1 = ["dep:jiff1"]
 std = []
 
 [dependencies]
 jiff02 = { package = "jiff", version = "0.2", default-features = false, optional = true }
+jiff1 = { package = "jiff", version = "1", default-features = false, optional = true }
 serde-shape-derive = { workspace = true, optional = true }
 
 [lints]
