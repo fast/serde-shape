@@ -15,8 +15,8 @@
 mod bound;
 mod container;
 mod ffi;
-#[cfg(feature = "jiff02")]
-mod jiff02;
+#[cfg(any(feature = "jiff02", feature = "jiff1"))]
+mod jiff;
 mod net;
 #[cfg(all(feature = "std", any(unix, windows)))]
 mod os_string;

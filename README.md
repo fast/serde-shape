@@ -196,7 +196,7 @@ Types that branch on `Serializer::is_human_readable()` or `Deserializer::is_huma
 `serde-shape` enables no features by default.
 
 - `derive`: enables `#[derive(SerializeShape)]` and `#[derive(DeserializeShape)]`.
-- `jiff02`: enables string shapes for Jiff 0.2 types with direct Serde implementations.
+- `jiff02` and `jiff1` enable string shapes for Jiff 0.2 and Jiff 1, respectively.
 - `std`: enables shape implementations for standard-library-only types.
 
 ## Built-in shapes
@@ -214,7 +214,7 @@ The built-in implementations follow Serde's semantic representations in each dir
 | Network       | `core::net` IP and socket address types                                                                                                                                            |
 | `std` feature | Atomics available on the target, `HashMap`, `HashSet`, `Path`, `PathBuf`, `Mutex`, and `RwLock`                                                                                    |
 
-With the `jiff02` feature, `Date`, `DateTime`, `ISOWeekDate`, `SignedDuration`, `Span`, `Time`, `Timestamp`, and `Zoned` are string shapes in both directions, matching Jiff's direct Serde implementations.
+Enable the feature matching your Jiff dependency, or both features if you use both versions. Jiff serializes and deserializes `Date`, `DateTime`, `ISOWeekDate`, `SignedDuration`, `Span`, `Time`, and `Timestamp` as strings. The zoned date-time type also has a string shape and is named `Zoned` in Jiff 0.2 and `ZonedDateTime` in Jiff 1.
 
 Network address shapes are unions of their human-readable string representation and their compact Serde representation. A serialized byte slice and an owned `Box<[u8]>` input are sequences, while borrowed byte deserialization uses `ShapeRef::Bytes`.
 
