@@ -319,7 +319,7 @@ dependencies = [
 
 [[package]]
 name = "serde-shape"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "jiff 0.2.35",
  "jiff 1.1.0",
@@ -328,7 +328,7 @@ dependencies = [
 
 [[package]]
 name = "serde-shape-derive"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",

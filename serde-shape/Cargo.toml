@@ -14,7 +14,7 @@
 
 [package]
 name = "serde-shape"
-version = "0.1.0"
+version = "0.1.1"
 
 categories = ["development-tools", "encoding"]
 description = "Inspectable graphs of Serde serialization and deserialization shapes."

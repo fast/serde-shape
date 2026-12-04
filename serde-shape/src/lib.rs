@@ -29,15 +29,17 @@
 //!
 //! ```toml
 //! [dependencies]
-//! serde-shape = { version = "0.1.0", features = ["derive"] }
+//! serde-shape = { version = "0.1.1", features = ["derive"] }
 //! ```
 //!
 //! Enable `std` when the reflected types use shapes provided only by the Rust standard library:
 //!
 //! ```toml
 //! [dependencies]
-//! serde-shape = { version = "0.1.0", features = ["derive", "std"] }
+//! serde-shape = { version = "0.1.1", features = ["derive", "std"] }
 //! ```
+//!
+//! Enable `jiff1` for Jiff 1 types or `jiff02` for Jiff 0.2 types.
 //!
 //! The crate is `no_std` by default and requires `alloc`.
 //! The shape derives are independent of Serde's `Serialize` and `Deserialize` derives: they
