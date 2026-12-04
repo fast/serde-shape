@@ -26,14 +26,14 @@ Enable the `derive` feature when you want `#[derive(SerializeShape)]` and `#[der
 
 ```toml
 [dependencies]
-serde-shape = { version = "0.1.0", features = ["derive"] }
+serde-shape = { version = "0.1.1", features = ["derive"] }
 ```
 
 Enable `std` when your reflected types use shapes provided only by the Rust standard library:
 
 ```toml
 [dependencies]
-serde-shape = { version = "0.1.0", features = ["derive", "std"] }
+serde-shape = { version = "0.1.1", features = ["derive", "std"] }
 ```
 
 The shape derives are independent of Serde's `Serialize` and `Deserialize` derives: they neither implement nor require those traits. Derive both sets when a type must also perform actual serialization or deserialization. Likewise, `serde_shape` attributes describe reflection metadata only and do not change Serde's runtime behavior.
